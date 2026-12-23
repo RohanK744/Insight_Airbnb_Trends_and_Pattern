@@ -21,91 +21,131 @@ st.set_page_config(
 # CUSTOM CSS - HIGH CONTRAST DESIGN
 # =========================================================
 
+
 st.markdown("""
 <style>
-    .stApp {
-        background-color: #f3f6fb;
-        color: #172b4d;
-    }
 
-    h1, h2, h3, h4, p, label, span {
-        color: #172b4d;
-    }
+/* Main background */
+.stApp {
+    background-color: #f3f6fb !important;
+}
 
-    [data-testid="stSidebar"] {
-        background-color: #e8eef7;
-    }
+/* Main text */
+html, body, [class*="st-"] {
+    color: #172b4d;
+}
 
-    [data-testid="stMetric"] {
-        background-color: white;
-        border: 1px solid #dce4ef;
-        padding: 18px;
-        border-radius: 14px;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-    }
+/* Streamlit top header */
+header[data-testid="stHeader"] {
+    background-color: #f3f6fb !important;
+}
 
-    [data-testid="stMetricLabel"] {
-        color: #52647a !important;
-        font-weight: 600;
-    }
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #e8eef7 !important;
+}
 
-    [data-testid="stMetricValue"] {
-        color: #102a43 !important;
-        font-weight: 800;
-    }
+/* Sidebar headings */
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p {
+    color: #172b4d !important;
+}
 
-    .main-header {
-        background: linear-gradient(110deg, #12344d, #087e83);
-        padding: 30px;
-        border-radius: 18px;
-        color: white !important;
-        margin-bottom: 25px;
-    }
+/* Dashboard banner */
+.main-header {
+    background: linear-gradient(110deg, #12344d, #087e83) !important;
+    padding: 32px !important;
+    border-radius: 18px !important;
+    margin-bottom: 25px !important;
+}
 
-    .main-header h1 {
-        color: white !important;
-        font-size: 34px;
-        margin-bottom: 8px;
-    }
+.main-header h1 {
+    color: #ffffff !important;
+    font-size: 34px !important;
+    font-weight: 800 !important;
+}
 
-    .main-header p {
-        color: #e8ffff !important;
-        font-size: 16px;
-    }
+.main-header p {
+    color: #ffffff !important;
+    font-size: 16px !important;
+}
 
-    .section-title {
-        color: #12344d !important;
-        font-size: 23px;
-        font-weight: 750;
-        margin-top: 20px;
-        margin-bottom: 15px;
-    }
+/* Section headings */
+h1, h2, h3, h4 {
+    color: #12344d !important;
+}
 
-    .info-box {
-        background: white;
-        border-left: 5px solid #078b8c;
-        padding: 15px;
-        border-radius: 10px;
-        margin-bottom: 15px;
-    }
+/* Metrics */
+[data-testid="stMetric"] {
+    background: #ffffff !important;
+    padding: 18px !important;
+    border-radius: 14px !important;
+    border: 1px solid #dce4ef !important;
+}
 
-    div[data-testid="stDataFrame"] {
-        border-radius: 10px;
-    }
+[data-testid="stMetricLabel"] {
+    color: #52647a !important;
+}
 
-    .stButton button {
-        border-radius: 9px;
-        font-weight: 600;
-    }
+[data-testid="stMetricValue"] {
+    color: #12344d !important;
+}
 
-    /* Improve input and select visibility */
-    div[data-baseweb="select"] {
-        background-color: white;
-    }
+/* File uploader */
+section[data-testid="stFileUploaderDropzone"] {
+    background-color: #ffffff !important;
+    border: 2px dashed #087e83 !important;
+    border-radius: 12px !important;
+}
 
-    .stMarkdown, .stCaption {
-        color: #334e68;
-    }
+section[data-testid="stFileUploaderDropzone"] * {
+    color: #12344d !important;
+}
+
+section[data-testid="stFileUploaderDropzone"] button {
+    background-color: #087e83 !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Inputs */
+div[data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    color: #12344d !important;
+}
+
+input, textarea {
+    background-color: #ffffff !important;
+    color: #12344d !important;
+}
+
+/* Information boxes */
+div[data-testid="stAlert"] {
+    background-color: #e0f2f1 !important;
+    color: #12344d !important;
+    border: 1px solid #087e83 !important;
+}
+
+/* Buttons */
+.stButton button,
+.stDownloadButton button {
+    background-color: #087e83 !important;
+    color: #ffffff !important;
+    border-radius: 9px !important;
+    border: none !important;
+    font-weight: 600 !important;
+}
+
+/* Charts and tables */
+div[data-testid="stPlotlyChart"],
+div[data-testid="stDataFrame"] {
+    background-color: #ffffff !important;
+    border-radius: 12px !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -114,10 +154,13 @@ st.markdown("""
 # HEADER
 # =========================================================
 
+
 st.markdown("""
 <div class="main-header">
-    <h1>🏠 Airbnb Market Intelligence</h1>
-    <p>
+    <h1 style="color:white !important;">
+        🏠 Airbnb Market Intelligence
+    </h1>
+    <p style="color:white !important;">
         Explore listing distribution, pricing, availability,
         host performance and guest engagement.
     </p>
@@ -352,21 +395,70 @@ uploaded_file = st.sidebar.file_uploader(
     type=["csv", "xlsx", "xls", "parquet"]
 )
 
+
 if uploaded_file is None:
 
-    st.info("👈 Upload your Airbnb dataset from the sidebar to start.")
+    st.markdown("""
+    <div style="
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+        border-left: 6px solid #087e83;
+        margin-bottom: 25px;
+    ">
+        <h2 style="color:#12344d;">
+            👋 Welcome to Airbnb Analytics!
+        </h2>
+        <p style="color:#52647a; font-size:16px;">
+            Upload your Airbnb dataset using the sidebar
+            to explore the market through interactive analytics.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.subheader("🚀 Dashboard Features")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.markdown("""
+        <div style="background:white;padding:20px;
+        border-radius:12px;border-top:5px solid #087e83;">
+            <h3>📊 Market Overview</h3>
+            <p>Explore listings, hosts, prices and reviews.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div style="background:white;padding:20px;
+        border-radius:12px;border-top:5px solid #219ebc;">
+            <h3>🗺️ Interactive Map</h3>
+            <p>Explore Airbnb listing locations.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col3:
+        st.markdown("""
+        <div style="background:white;padding:20px;
+        border-radius:12px;border-top:5px solid #f4a261;">
+            <h3>💰 Pricing Analysis</h3>
+            <p>Understand pricing trends and room types.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("---")
+
+    st.subheader("📈 More Features")
 
     st.markdown("""
-    ### Dashboard Features
-
-    - 📊 Market overview
-    - 🗺️ Interactive listing map
-    - 💰 Pricing analysis
     - 🏘️ Neighbourhood insights
     - 📅 Availability analysis
-    - 👥 Host and guest insights
-    - 📥 Filtered data download
+    - 👥 Host and guest performance
+    - 📥 Download filtered datasets
     """)
+
+    st.info("👈 Upload your CSV, Excel or Parquet dataset from the sidebar.")
 
     st.stop()
 
